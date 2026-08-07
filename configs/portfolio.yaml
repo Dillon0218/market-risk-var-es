@@ -1,0 +1,43 @@
+# Portfolio and data configuration.
+#
+# The book is a fixed-weight multi-asset ETF portfolio, rebalanced daily back to
+# target weights. Daily rebalancing keeps the P&L series a clean linear function
+# of the asset returns, which is what the parametric and Monte Carlo VaR models
+# assume. A drifting-weight variant is produced as a robustness check.
+
+portfolio:
+  name: multi_asset_etf
+  base_currency: USD
+  notional: 10_000_000        # USD mark-to-market value of the book
+
+  # Sleeve labels are used for grouping in reports and for the risk decomposition.
+  holdings:
+    - {ticker: SPY, weight: 0.25, sleeve: equity_us,        description: S&P 500}
+    - {ticker: EFA, weight: 0.10, sleeve: equity_intl,      description: MSCI EAFE developed ex-US}
+    - {ticker: EEM, weight: 0.05, sleeve: equity_em,        description: MSCI emerging markets}
+    - {ticker: IEF, weight: 0.15, sleeve: rates,            description: US Treasury 7-10y}
+    - {ticker: TLT, weight: 0.10, sleeve: rates,            description: US Treasury 20y+}
+    - {ticker: LQD, weight: 0.15, sleeve: credit_ig,        description: USD investment grade corporate}
+    - {ticker: HYG, weight: 0.10, sleeve: credit_hy,        description: USD high yield corporate}
+    - {ticker: GLD, weight: 0.10, sleeve: commodity,        description: Gold bullion}
+
+data:
+  source: yfinance
+  # Download a deliberately wide range; the analysis window is chosen downstream
+  # so that re-running the download is never needed to change the sample.
+  download_start: "2000-01-01"
+  download_end: null           # null = today
+
+  # Analysis sample. HYG (inception 2007-04-11) is the binding constraint on the
+  # common start date; with a 250-day estimation window the first VaR forecast
+  # lands in April 2008, so the September-October 2008 crash is fully backtested.
+  analysis_start: "2007-04-11"
+  analysis_end: null
+
+  price_field: close           # yfinance auto_adjust=True -> 'close' is total-return adjusted
+  calendar: NYSE               # union of ticker trading days, then require all tickers present
+
+quality:
+  max_consecutive_stale_days: 5     # flag a ticker if price is unchanged this many days in a row
+  extreme_move_threshold: 0.20      # flag single-day log returns beyond +/- 20% for manual review
+  max_missing_fraction: 0.01        # fail the run if a ticker is missing >1% of sample days

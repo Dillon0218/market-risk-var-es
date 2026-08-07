@@ -1,0 +1,50 @@
+# VaR/ES model configuration.
+#
+# Window lengths follow the Basel minimum of 250 trading days for the headline
+# models. That is deliberately awkward for a 99% quantile - 250 days puts only
+# 2.5 observations in the tail - and the phase 5 sensitivity analysis quantifies
+# how much of the model's behaviour is really just that estimation noise.
+
+levels: [0.95, 0.99]
+
+# Every headline model burns in on 250 days so they all start forecasting on the
+# same date (2008-04-09) and the September-October 2008 crash sits inside the
+# common evaluation window. Longer windows are studied in `sensitivity` below.
+common_start: null        # null = first date on which all models have a forecast
+
+models:
+  normal_250:
+    window: 250
+  hs_250:
+    window: 250
+  student_t_250:
+    window: 250
+  awhs_250:
+    window: 250
+    decay: 0.99           # Kish effective sample size ~ 86 days
+  ewma_094:
+    lam: 0.94             # RiskMetrics daily default, half-life ~11 days
+    window: 250           # burn-in only; the recursion runs over the full path
+  ewma_t_094:
+    lam: 0.94
+    window: 250
+  garch_fhs:
+    window: 1000          # cap: ~4 years, enough to identify GARCH parameters stably
+    min_window: 250       # expand from here so the first forecast matches the other models
+    refit_every: 20       # monthly recalibration; variance recursion still updates daily
+    innovation: fhs       # bootstrap standardised residuals
+    dist: t               # t innovations in the likelihood
+  mc_t:
+    lam: 0.94
+    window: 250
+    n_sims: 10000
+    distribution: t
+    df: 5.0
+    seed: 20260807
+
+# Phase 5 sensitivity grid: same model family, perturbed hyperparameters.
+sensitivity:
+  hs_windows: [125, 250, 500, 1000]
+  ewma_lambdas: [0.90, 0.94, 0.97, 0.99]
+  awhs_decays: [0.97, 0.99, 0.995]
+  mc_dfs: [3.0, 5.0, 8.0, 30.0]

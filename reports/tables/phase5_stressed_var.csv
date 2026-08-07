@@ -1,0 +1,2 @@
+level,stress_window_start,stress_window_end,stress_window_ann_vol,stressed_var,stressed_es,current_var,current_es,current_window_ann_vol,stressed_over_current,basel_combined_var
+0.99,2008-08-27,2009-08-24,0.23044769166431217,0.035033746393853864,0.04314433482476517,0.014820311527958983,0.017312045982479943,0.08740290384688747,2.3639008078717914,0.04985405792181285
