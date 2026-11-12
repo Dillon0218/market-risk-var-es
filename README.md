@@ -154,8 +154,9 @@ python -m pytest tests/ -q
 ## Read this first
 
 **[`reports/model_validation_memo.md`](reports/model_validation_memo.md)** — the
-SR 11-7 style validation memo: conceptual soundness, outcomes analysis, model
-risk quantification, limitations, and seven recommendations.
+validation memo, structured on SR 26-2 (the 2026 interagency model risk
+guidance that replaced SR 11-7): conceptual soundness, outcomes analysis,
+model risk quantification, limitations, and seven recommendations.
 
 ## Context
 

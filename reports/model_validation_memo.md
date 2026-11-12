@@ -3,7 +3,7 @@
 **To:** Model Risk Committee
 **Re:** Independent validation of the 1-day VaR/ES models for the multi-asset ETF book
 **Scope:** 8 candidate models, 4,611 trading days (2008-04-09 to 2026-08-06)
-**Framework:** SR 11-7 (conceptual soundness, ongoing monitoring, outcomes analysis)
+**Framework:** SR 26-2 / OCC Bulletin 2026-13, which replaced SR 11-7 in April 2026 (conceptual soundness, ongoing monitoring, outcomes analysis)
 
 ---
 
